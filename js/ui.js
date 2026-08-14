@@ -34,11 +34,17 @@ const UIManager = {
   
   // Modal/Dialog
   showConfirm: function(message, onConfirm, onCancel) {
-    if (confirm(message)) {
-      onConfirm();
-    } else if (onCancel) {
-      onCancel();
+    const result = confirm(message);
+    if (result) {
+      if (typeof onConfirm === 'function') {
+        onConfirm();
+      }
+    } else {
+      if (typeof onCancel === 'function') {
+        onCancel();
+      }
     }
+    return result;
   },
   
   // Loading state
@@ -230,4 +236,13 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   });
+  
+  // Breadcrumb home link
+  const breadcrumbHome = document.getElementById('breadcrumb-home');
+  if (breadcrumbHome) {
+    breadcrumbHome.addEventListener('click', (e) => {
+      e.preventDefault();
+      Router.navigateTo('dashboard-home');
+    });
+  }
 });

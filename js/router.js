@@ -77,8 +77,10 @@ const Router = {
     // Update active nav item
     UIManager.setActiveNavItem(moduleName);
     
-    // Update URL hash (for back button support)
-    window.location.hash = '#' + moduleName;
+    // Update URL hash (for back button support) without re-triggering handleHashChange
+    if (window.location.hash !== '#' + moduleName) {
+      window.location.hash = '#' + moduleName;
+    }
     
     // Call module initialization if it has one
     this.initializeModule(moduleName);
@@ -128,10 +130,9 @@ const Router = {
   // Handle hash-based navigation (back button)
   handleHashChange: function() {
     const hash = window.location.hash.substring(1);
-    if (hash && this.modules.includes(hash)) {
-      this.navigateTo(hash);
-    } else if (!hash) {
-      this.navigateTo('dashboard-home');
+    const targetModule = (hash && this.modules.includes(hash)) ? hash : 'dashboard-home';
+    if (appState.currentModule !== targetModule) {
+      this.navigateTo(targetModule);
     }
   },
   

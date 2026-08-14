@@ -28,9 +28,14 @@ const Week5 = {
     lastUpdated: null
   },
   
+  initialized: false,
+  
   init: function() {
     this.cacheDom();
-    this.setupEventListeners();
+    if (!this.initialized) {
+      this.setupEventListeners();
+      this.initialized = true;
+    }
   },
   
   cacheDom: function() {

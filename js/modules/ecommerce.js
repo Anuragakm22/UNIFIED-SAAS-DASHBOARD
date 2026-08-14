@@ -13,11 +13,16 @@ const Week4 = {
     clearCartBtn: null
   },
   
+  initialized: false,
+  
   init: function() {
     this.cacheDom();
     this.renderCatalog();
     this.renderCart();
-    this.setupEventListeners();
+    if (!this.initialized) {
+      this.setupEventListeners();
+      this.initialized = true;
+    }
   },
   
   cacheDom: function() {
@@ -31,7 +36,8 @@ const Week4 = {
   
   setupEventListeners: function() {
     if (this.dom.clearCartBtn) {
-      this.dom.clearCartBtn.addEventListener('click', () => {
+      this.dom.clearCartBtn.addEventListener('click', (e) => {
+        e.preventDefault();
         this.clearCart();
       });
     }
@@ -212,6 +218,11 @@ const Week4 = {
   },
   
   clearCart: function() {
+    if (!appState.week4.cart || appState.week4.cart.length === 0) {
+      UIManager.showInfoToast('Your cart is already empty.');
+      return;
+    }
+    
     UIManager.showConfirm(
       'Are you sure you want to clear your entire cart?',
       () => {
@@ -219,6 +230,9 @@ const Week4 = {
         saveWeek4Cart();
         this.renderCart();
         DashboardHome.updateStats();
+        if (window.Week6 && typeof window.Week6.renderOrderSummary === 'function') {
+          window.Week6.renderOrderSummary();
+        }
         UIManager.showSuccessToast('Cart cleared!');
       }
     );

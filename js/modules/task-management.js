@@ -14,9 +14,14 @@ const Week3 = {
     columns: {}
   },
   
+  initialized: false,
+  
   init: function() {
     this.cacheDom();
-    this.setupEventListeners();
+    if (!this.initialized) {
+      this.setupEventListeners();
+      this.initialized = true;
+    }
   },
   
   cacheDom: function() {
@@ -148,12 +153,21 @@ const Week3 = {
   },
   
   handleTaskAction: function(e) {
-    if (e.target.classList.contains('move-btn')) {
-      const taskId = parseInt(e.target.getAttribute('data-id'));
-      this.moveTask(taskId);
-    } else if (e.target.classList.contains('delete-btn')) {
-      const taskId = parseInt(e.target.getAttribute('data-id'));
-      this.deleteTask(taskId);
+    const moveBtn = e.target.closest('.move-btn');
+    const deleteBtn = e.target.closest('.delete-btn');
+    
+    if (moveBtn) {
+      e.preventDefault();
+      const taskId = parseInt(moveBtn.getAttribute('data-id'));
+      if (!isNaN(taskId)) {
+        this.moveTask(taskId);
+      }
+    } else if (deleteBtn) {
+      e.preventDefault();
+      const taskId = parseInt(deleteBtn.getAttribute('data-id'));
+      if (!isNaN(taskId)) {
+        this.deleteTask(taskId);
+      }
     }
   },
   
@@ -166,7 +180,7 @@ const Week3 = {
     task.status = statusFlow[task.status];
     
     // Remove from old column and add to new
-    const card = document.querySelector(`[data-id="${taskId}"]`);
+    const card = document.querySelector(`.week3-task[data-id="${taskId}"]`);
     if (card) {
       card.remove();
     }
@@ -177,12 +191,15 @@ const Week3 = {
   },
   
   deleteTask: function(taskId) {
+    const task = arrayUtils.findBy(appState.week3.tasks, 'id', taskId);
+    if (!task) return;
+    
     UIManager.showConfirm(
       'Are you sure you want to delete this task?',
       () => {
         appState.week3.tasks = arrayUtils.removeBy(appState.week3.tasks, 'id', taskId);
         
-        const card = document.querySelector(`[data-id="${taskId}"]`);
+        const card = document.querySelector(`.week3-task[data-id="${taskId}"]`);
         if (card) {
           card.remove();
         }

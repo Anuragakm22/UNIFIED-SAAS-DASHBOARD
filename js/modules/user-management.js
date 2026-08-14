@@ -131,8 +131,8 @@ const Week2 = {
       </td>
       <td>
         <div class="week2-row-actions">
-          <button class="btn toggle" data-id="${user.id}">Toggle</button>
-          <button class="btn delete" data-id="${user.id}">Delete</button>
+          <button type="button" class="btn toggle" data-id="${user.id}">Toggle</button>
+          <button type="button" class="btn delete" data-id="${user.id}">Delete</button>
         </div>
       </td>
     `;
@@ -142,13 +142,15 @@ const Week2 = {
     const deleteBtn = tr.querySelector('.delete');
     
     if (toggleBtn) {
-      toggleBtn.addEventListener('click', () => {
+      toggleBtn.addEventListener('click', (e) => {
+        e.preventDefault();
         this.toggleStatus(user.id, tr);
       });
     }
     
     if (deleteBtn) {
-      deleteBtn.addEventListener('click', () => {
+      deleteBtn.addEventListener('click', (e) => {
+        e.preventDefault();
         this.deleteUser(user.id, tr);
       });
     }
@@ -177,6 +179,9 @@ const Week2 = {
   },
   
   deleteUser: function(userId, row) {
+    const user = arrayUtils.findBy(appState.week2.users, 'id', userId);
+    if (!user) return;
+    
     UIManager.showConfirm(
       'Are you sure you want to delete this user?',
       () => {
@@ -184,7 +189,9 @@ const Week2 = {
         appState.week2.users = arrayUtils.removeBy(appState.week2.users, 'id', userId);
         
         // Remove from table
-        row.remove();
+        if (row && row.parentNode) {
+          row.remove();
+        }
         
         // Update counts
         this.updateCounters();
