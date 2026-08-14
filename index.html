@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unified SaaS Admin Dashboard</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Global and Layout Styles -->
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  
+  <!-- Module-Specific Styles -->
+  <link rel="stylesheet" href="css/modules/dashboard-home.css">
+  <link rel="stylesheet" href="css/modules/user-management.css">
+  <link rel="stylesheet" href="css/modules/task-management.css">
+  <link rel="stylesheet" href="css/modules/ecommerce.css">
+  <link rel="stylesheet" href="css/modules/weather.css">
+  <link rel="stylesheet" href="css/modules/checkout.css">
+  <link rel="stylesheet" href="css/modules/knowledge-hub.css">
+</head>
+<body>
+  <!-- Skip to main content (accessibility) -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Header -->
+  <header class="header" role="banner">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div class="logo">
+        <h1>🎯 Dashboard</h1>
+      </div>
+    </div>
+    
+    <div class="header-right">
+      <nav class="breadcrumbs" role="navigation" aria-label="Breadcrumb">
+        <a href="#" id="breadcrumb-home">Home</a>
+        <span id="breadcrumb-current"></span>
+      </nav>
+      
+      <div class="header-actions">
+        <span class="notification" role="button" aria-label="Notifications" tabindex="0">🔔</span>
+        <div class="avatar" aria-label="User profile">AM</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="dashboard-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" role="navigation" aria-label="Main navigation">
+      <div class="sidebar-header">
+        <h2>Menu</h2>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <a href="#dashboard-home" class="nav-item active" data-module="dashboard-home">
+          <span class="icon">📊</span>
+          <span class="label">Dashboard</span>
+        </a>
+        <a href="#user-management" class="nav-item" data-module="user-management">
+          <span class="icon">👥</span>
+          <span class="label">User Management</span>
+        </a>
+        <a href="#task-management" class="nav-item" data-module="task-management">
+          <span class="icon">📋</span>
+          <span class="label">Task Board</span>
+        </a>
+        <a href="#ecommerce" class="nav-item" data-module="ecommerce">
+          <span class="icon">🛒</span>
+          <span class="label">E-commerce</span>
+        </a>
+        <a href="#weather" class="nav-item" data-module="weather">
+          <span class="icon">🌤️</span>
+          <span class="label">Weather</span>
+        </a>
+        <a href="#checkout" class="nav-item" data-module="checkout">
+          <span class="icon">💳</span>
+          <span class="label">Checkout</span>
+        </a>
+        <a href="#knowledge-hub" class="nav-item" data-module="knowledge-hub">
+          <span class="icon">📚</span>
+          <span class="label">Knowledge Hub</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content" id="main-content" role="main">
+      <!-- Dashboard Home -->
+      <section id="dashboard-home" class="module active">
+        <div class="module-header">
+          <h2>Welcome to the Enterprise Admin Dashboard</h2>
+          <p>Your unified control center for all business operations</p>
+        </div>
+
+        <!-- Statistics Grid -->
+        <section class="week1-stats-grid" aria-label="Dashboard statistics">
+          <div class="week1-stat-card">
+            <div class="icon">👥</div>
+            <h3>Total Users</h3>
+            <p class="stat-value" id="dashboard-total-users">0</p>
+          </div>
+          <div class="week1-stat-card">
+            <div class="icon">📋</div>
+            <h3>Pending Tasks</h3>
+            <p class="stat-value" id="dashboard-pending-tasks">0</p>
+          </div>
+          <div class="week1-stat-card">
+            <div class="icon">🛒</div>
+            <h3>Cart Items</h3>
+            <p class="stat-value" id="dashboard-cart-items">0</p>
+          </div>
+          <div class="week1-stat-card">
+            <div class="icon">📚</div>
+            <h3>Knowledge Base</h3>
+            <p class="stat-value">140 Articles</p>
+          </div>
+        </section>
+
+        <!-- Quick Navigation -->
+        <section class="week1-quick-nav" aria-label="Quick navigation to modules">
+          <h3>Quick Access</h3>
+          <div class="week1-nav-grid">
+            <div class="week1-nav-card" role="button" tabindex="0" data-module="user-management">
+              <h4>👥 Manage Users</h4>
+              <p>Add and manage team members</p>
+            </div>
+            <div class="week1-nav-card" role="button" tabindex="0" data-module="task-management">
+              <h4>📋 Organize Tasks</h4>
+              <p>Plan and track work items</p>
+            </div>
+            <div class="week1-nav-card" role="button" tabindex="0" data-module="ecommerce">
+              <h4>🛒 Shop & Cart</h4>
+              <p>Browse products and checkout</p>
+            </div>
+            <div class="week1-nav-card" role="button" tabindex="0" data-module="weather">
+              <h4>🌤️ Weather Info</h4>
+              <p>Check real-time weather data</p>
+            </div>
+            <div class="week1-nav-card" role="button" tabindex="0" data-module="checkout">
+              <h4>💳 Secure Checkout</h4>
+              <p>Complete your order safely</p>
+            </div>
+            <div class="week1-nav-card" role="button" tabindex="0" data-module="knowledge-hub">
+              <h4>📚 Learn & Search</h4>
+              <p>Explore knowledge base</p>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- User Management Module (Week 2) -->
+      <section id="user-management" class="module">
+        <div class="module-header">
+          <h2>👥 User Management</h2>
+          <p>Add and manage team members with real-time tracking</p>
+        </div>
+        
+        <form id="week2-userForm" class="week2-form">
+          <div class="week2-form-row">
+            <label for="week2-name">Name
+              <input type="text" id="week2-name" name="name" required>
+            </label>
+            <label for="week2-email">Email
+              <input type="email" id="week2-email" name="email" required>
+            </label>
+          </div>
+          
+          <div class="week2-form-row">
+            <label for="week2-role">Role
+              <select id="week2-role" name="role" required>
+                <option value="">Select Role</option>
+                <option>Admin</option>
+                <option>Editor</option>
+                <option>Viewer</option>
+              </select>
+            </label>
+            <label for="week2-department">Department
+              <input type="text" id="week2-department" name="department" required>
+            </label>
+          </div>
+          
+          <div class="week2-form-row">
+            <label for="week2-phone">Phone
+              <input type="tel" id="week2-phone" name="phone" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit phone number" required>
+            </label>
+            <label for="week2-date">Date
+              <input type="date" id="week2-date" name="date" required>
+            </label>
+          </div>
+          
+          <button type="submit" class="btn btn-primary">Add User</button>
+        </form>
+
+        <!-- Counters -->
+        <div class="week2-counters">
+          <div class="week2-counter-card">
+            <h3>Total</h3>
+            <span id="week2-countTotal">0</span>
+          </div>
+          <div class="week2-counter-card">
+            <h3>Accepted</h3>
+            <span id="week2-countAccepted">0</span>
+          </div>
+          <div class="week2-counter-card">
+            <h3>Rejected</h3>
+            <span id="week2-countRejected">0</span>
+          </div>
+          <div class="week2-counter-card">
+            <h3>Pending</h3>
+            <span id="week2-countPending">0</span>
+          </div>
+        </div>
+
+        <!-- Users Table -->
+        <div class="week2-table-wrapper">
+          <table class="week2-user-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Department</th>
+                <th>Phone</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="week2-usersTbody">
+            </tbody>
+          </table>
+          <p id="week2-emptyMessage" style="text-align: center; color: #999; padding: 2rem;">No users added yet.</p>
+        </div>
+      </section>
+
+      <!-- Task Management Module (Week 3) -->
+      <section id="task-management" class="module">
+        <div class="module-header">
+          <h2>📋 Task Management Board</h2>
+          <p>Organize tasks through workflow stages</p>
+        </div>
+
+        <form id="week3-taskForm" class="week3-form">
+          <div class="week3-form-row">
+            <input type="text" id="week3-taskTitle" placeholder="Enter task title" required>
+            <textarea id="week3-taskDescription" placeholder="Enter task description"></textarea>
+          </div>
+          
+          <div class="week3-form-row">
+            <label for="week3-priority">Priority
+              <select id="week3-priority">
+                <option value="High">High</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Low">Low</option>
+              </select>
+            </label>
+            <label for="week3-dueDate">Due Date
+              <input type="date" id="week3-dueDate">
+            </label>
+            <button type="submit" class="btn btn-primary">Add Task</button>
+          </div>
+        </form>
+
+        <!-- Counters -->
+        <div class="week3-counters">
+          <div class="week3-counter-card">
+            <h3>Total Tasks</h3>
+            <span id="week3-countTotal">0</span>
+          </div>
+          <div class="week3-counter-card">
+            <h3>Pending</h3>
+            <span id="week3-countPending">0</span>
+          </div>
+          <div class="week3-counter-card">
+            <h3>In Progress</h3>
+            <span id="week3-countInProgress">0</span>
+          </div>
+          <div class="week3-counter-card">
+            <h3>Completed</h3>
+            <span id="week3-countCompleted">0</span>
+          </div>
+        </div>
+
+        <!-- Kanban Board -->
+        <div class="week3-board">
+          <div class="week3-column" id="week3-pending">
+            <h3>Pending</h3>
+            <div class="week3-task-list"></div>
+          </div>
+          <div class="week3-column" id="week3-inprogress">
+            <h3>In Progress</h3>
+            <div class="week3-task-list"></div>
+          </div>
+          <div class="week3-column" id="week3-completed">
+            <h3>Completed</h3>
+            <div class="week3-task-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- E-commerce Module (Week 4) -->
+      <section id="ecommerce" class="module">
+        <div class="module-header">
+          <h2>🛒 E-commerce & Shopping Cart</h2>
+          <p>Browse products and manage your cart with persistent storage</p>
+        </div>
+
+        <div class="week4-container">
+          <!-- Catalog -->
+          <section class="week4-catalog">
+            <h3>Available Products</h3>
+            <div class="week4-product-list" id="week4-catalog">
+              <!-- Products injected dynamically -->
+            </div>
+          </section>
+
+          <!-- Cart -->
+          <section class="week4-cart">
+            <h3>Your Cart</h3>
+            <ul id="week4-cartItems"></ul>
+            <p id="week4-emptyCart" style="text-align: center; color: #999;">🛒 Your cart is empty.</p>
+            <p id="week4-cartSummary">Items: 0, Subtotal: $0</p>
+            <p>Total: $<span id="week4-cartTotal">0</span></p>
+            <button id="week4-clearCart" class="btn btn-danger">Clear Cart</button>
+          </section>
+        </div>
+      </section>
+
+      <!-- Weather Module (Week 5) -->
+      <section id="weather" class="module">
+        <div class="module-header">
+          <h2>🌤️ Weather Analytics Dashboard</h2>
+          <p>Live weather insights powered by OpenWeatherMap</p>
+        </div>
+
+        <!-- Search Section -->
+        <section id="week5-search-section" class="week5-search">
+          <input type="text" id="week5-city-input" placeholder="Enter city name" aria-label="City name">
+          <button id="week5-search-btn" class="btn btn-primary">🔍 Search</button>
+        </section>
+
+        <!-- Loader -->
+        <section id="week5-loader" class="week5-loader hidden" aria-live="polite">
+          <div class="week5-skeleton-card"></div>
+          <div class="week5-skeleton-card"></div>
+          <div class="week5-skeleton-card"></div>
+        </section>
+
+        <!-- Error Section -->
+        <section id="week5-error-section" class="week5-error hidden" role="alert">
+          <p>⚠️ Unable to fetch data. Please try again.</p>
+        </section>
+
+        <!-- Dashboard -->
+        <section id="week5-dashboard" class="week5-dashboard hidden">
+          <!-- Weather Summary -->
+          <div id="week5-weather-summary" class="week5-hero">
+            <img id="week5-weather-icon" alt="Weather Icon">
+            <p class="week5-hero-temp" id="week5-temperature"></p>
+            <p id="week5-weather-description"></p>
+            <h2 id="week5-city-name"></h2>
+          </div>
+
+          <!-- Current Conditions -->
+          <section class="week5-metric-group">
+            <h3>🌡 Current Conditions</h3>
+            <ul>
+              <li class="week5-metric">🤒 Feels Like: <span id="week5-feels-like"></span></li>
+              <li class="week5-metric">💧 Humidity: <span id="week5-humidity"></span></li>
+              <li class="week5-metric">🌬 Wind Speed: <span id="week5-wind-speed"></span></li>
+            </ul>
+          </section>
+
+          <!-- Atmospheric Data -->
+          <section class="week5-metric-group">
+            <h3>☁ Atmospheric Data</h3>
+            <ul>
+              <li class="week5-metric">🔽 Pressure: <span id="week5-pressure"></span></li>
+              <li class="week5-metric">👁 Visibility: <span id="week5-visibility"></span></li>
+              <li class="week5-metric">☁ Cloudiness: <span id="week5-cloudiness"></span></li>
+            </ul>
+          </section>
+
+          <!-- Location Info -->
+          <section class="week5-metric-group">
+            <h3>📍 Location</h3>
+            <ul>
+              <li class="week5-metric">🌅 Sunrise: <span id="week5-sunrise"></span></li>
+              <li class="week5-metric">🌇 Sunset: <span id="week5-sunset"></span></li>
+              <li class="week5-metric">🗺 Coordinates: <span id="week5-coordinates"></span></li>
+              <li class="week5-metric">⏱ <span id="week5-last-updated"></span></li>
+            </ul>
+          </section>
+        </section>
+      </section>
+
+      <!-- Checkout Module (Week 6) -->
+      <section id="checkout" class="module">
+        <div class="module-header">
+          <h2>💳 Secure Checkout & Registration</h2>
+          <p>Complete your order with confidence using client-side validation</p>
+        </div>
+
+        <!-- Order Summary -->
+        <section class="week6-card week6-order-summary">
+          <h3>Order Summary</h3>
+          <ul id="week6-order-items">
+            <!-- Dynamically rendered from active cart data -->
+          </ul>
+        </section>
+
+        <!-- Checkout Form -->
+        <form id="week6-checkout-form" class="week6-checkout-form" novalidate>
+          <!-- Customer Information -->
+          <section class="week6-card">
+            <h3>Customer Information</h3>
+            <label for="week6-fullname">Full Name
+              <input type="text" id="week6-fullname" autocomplete="name" aria-describedby="week6-fullname-error" aria-invalid="false" required>
+            </label>
+            <small class="week6-error" id="week6-fullname-error"></small>
+
+            <label for="week6-email">Email
+              <input type="email" id="week6-email" autocomplete="email" aria-describedby="week6-email-error" aria-invalid="false" required>
+            </label>
+            <small class="week6-error" id="week6-email-error"></small>
+
+            <label for="week6-phone">Phone Number
+              <input type="tel" id="week6-phone" autocomplete="tel" aria-describedby="week6-phone-error" aria-invalid="false" required>
+            </label>
+            <small class="week6-error" id="week6-phone-error"></small>
+          </section>
+
+          <!-- Shipping Address -->
+          <section class="week6-card">
+            <h3>Shipping Address</h3>
+            <label for="week6-address">Address
+              <input type="text" id="week6-address" autocomplete="street-address" aria-describedby="week6-address-error" aria-invalid="false" required>
+            </label>
+            <small class="week6-error" id="week6-address-error"></small>
+
+            <label for="week6-city">City
+              <input type="text" id="week6-city" autocomplete="address-level2" aria-describedby="week6-city-error" aria-invalid="false" required>
+            </label>
+            <small class="week6-error" id="week6-city-error"></small>
+
+            <label for="week6-state">State
+              <input type="text" id="week6-state" autocomplete="address-level1" aria-describedby="week6-state-error" aria-invalid="false" required>
+            </label>
+            <small class="week6-error" id="week6-state-error"></small>
+
+            <label for="week6-pincode">PIN Code
+              <input type="text" id="week6-pincode" autocomplete="postal-code" aria-describedby="week6-pincode-error" aria-invalid="false" required>
+            </label>
+            <small class="week6-error" id="week6-pincode-error"></small>
+          </section>
+
+          <!-- Payment Information -->
+          <section class="week6-card">
+            <h3>Payment Information</h3>
+            <label for="week6-cardholder">Card Holder Name
+              <input type="text" id="week6-cardholder" autocomplete="cc-name" aria-describedby="week6-cardholder-error" aria-invalid="false" required>
+            </label>
+            <small class="week6-error" id="week6-cardholder-error"></small>
+
+            <label for="week6-cardnumber">Card Number
+              <input type="text" id="week6-cardnumber" autocomplete="cc-number" aria-describedby="week6-cardnumber-error" aria-invalid="false" placeholder="1234 5678 9012 3456" required>
+            </label>
+            <small class="week6-error" id="week6-cardnumber-error"></small>
+
+            <div class="week6-form-row">
+              <label for="week6-cvv">CVV
+                <input type="text" id="week6-cvv" autocomplete="cc-csc" aria-describedby="week6-cvv-error" aria-invalid="false" placeholder="123" required>
+              </label>
+              <small class="week6-error" id="week6-cvv-error"></small>
+
+              <label for="week6-expiry">Expiry (MM/YY)
+                <input type="text" id="week6-expiry" autocomplete="cc-exp" aria-describedby="week6-expiry-error" aria-invalid="false" placeholder="12/25" required>
+              </label>
+              <small class="week6-error" id="week6-expiry-error"></small>
+            </div>
+          </section>
+
+          <!-- Account Creation -->
+          <section class="week6-card">
+            <h3>Account Creation</h3>
+            <label for="week6-password">Password
+              <input type="password" id="week6-password" autocomplete="new-password" aria-describedby="week6-password-error" aria-invalid="false" required>
+            </label>
+            <small class="week6-error" id="week6-password-error"></small>
+
+            <label for="week6-confirmpassword">Confirm Password
+              <input type="password" id="week6-confirmpassword" autocomplete="new-password" aria-describedby="week6-confirmpassword-error" aria-invalid="false" required>
+            </label>
+            <small class="week6-error" id="week6-confirmpassword-error"></small>
+          </section>
+
+          <button type="submit" class="btn btn-primary btn-large">Complete Order</button>
+        </form>
+      </section>
+
+      <!-- Knowledge Hub Module (Week 7) -->
+      <section id="knowledge-hub" class="module">
+        <div class="module-header">
+          <h2>📚 Knowledge Hub</h2>
+          <p>Explore articles with live search and multi-criteria filtering</p>
+        </div>
+
+        <!-- Search and Filters -->
+        <div class="week7-controls" role="region" aria-label="Search and filters">
+          <div class="week7-search-wrap">
+            <label for="week7-search" class="visually-hidden">Search articles</label>
+            <input
+              id="week7-search"
+              type="search"
+              placeholder="Search articles..."
+              aria-label="Search articles"
+              autocomplete="off"
+              aria-describedby="week7-search-count"
+            >
+            <div id="week7-search-count" aria-live="polite" class="week7-search-count">0 results</div>
+          </div>
+
+          <div class="week7-filters">
+            <div class="week7-filter-group" aria-labelledby="week7-categories-label">
+              <strong id="week7-categories-label">Categories</strong>
+              <div class="week7-checkboxes" id="week7-category-filters" role="group" aria-label="Category filters">
+                <!-- Injected by JS -->
+              </div>
+            </div>
+
+            <div class="week7-filter-group" aria-labelledby="week7-difficulty-label">
+              <strong id="week7-difficulty-label">Difficulty</strong>
+              <div id="week7-difficulty-filters" role="group" aria-label="Difficulty filters">
+                <label><input type="checkbox" value="Beginner" /> Beginner</label>
+                <label><input type="checkbox" value="Intermediate" /> Intermediate</label>
+                <label><input type="checkbox" value="Advanced" /> Advanced</label>
+              </div>
+            </div>
+
+            <button id="week7-clear-filters-btn" class="btn btn-secondary" aria-label="Clear all filters">Clear Filters</button>
+          </div>
+        </div>
+
+        <!-- Statistics -->
+        <section class="week7-stats" aria-label="Knowledge base statistics">
+          <div class="week7-stat">
+            <div class="week7-stat-value" id="week7-total-articles">0</div>
+            <div class="week7-stat-label">Articles</div>
+          </div>
+          <div class="week7-stat">
+            <div class="week7-stat-value" id="week7-total-categories">0</div>
+            <div class="week7-stat-label">Categories</div>
+          </div>
+          <div class="week7-stat">
+            <div class="week7-stat-value" id="week7-total-beginner">0</div>
+            <div class="week7-stat-label">Beginner</div>
+          </div>
+          <div class="week7-stat">
+            <div class="week7-stat-value" id="week7-total-intermediate">0</div>
+            <div class="week7-stat-label">Intermediate</div>
+          </div>
+          <div class="week7-stat">
+            <div class="week7-stat-value" id="week7-total-advanced">0</div>
+            <div class="week7-stat-label">Advanced</div>
+          </div>
+        </section>
+
+        <!-- Results -->
+        <section class="week7-results" aria-live="polite" id="week7-results-section">
+          <div id="week7-results" class="week7-results-grid" role="list">
+            <!-- Result cards injected by JS -->
+          </div>
+        </section>
+
+        <!-- Load More Button -->
+        <div class="week7-pagination" style="text-align: center; margin-top: 2rem;">
+          <button id="week7-load-more" class="btn btn-secondary" style="display: none;">Load More Articles</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- JavaScript Files -->
+  <script src="js/state.js" defer></script>
+  <script src="js/utils.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/router.js" defer></script>
+  
+  <!-- Module Scripts -->
+  <script src="js/modules/dashboard-home.js" defer></script>
+  <script src="js/modules/user-management.js" defer></script>
+  <script src="js/modules/task-management.js" defer></script>
+  <script src="js/modules/ecommerce.js" defer></script>
+  <script src="js/modules/weather.js" defer></script>
+  <script src="js/modules/checkout.js" defer></script>
+  <script src="js/modules/knowledge-hub.js" defer></script>
+  
+  <!-- Main App Script -->
+  <script src="js/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,322 @@
+/* ================================================================
+   RESPONSIVE DESIGN - Mobile First Approach
+   ================================================================ */
+
+/* ================================================================
+   TABLET: 768px and up
+   ================================================================ */
+
+@media (max-width: 1023px) {
+  /* Sidebar collapses to icon-only on tablets */
+  .sidebar {
+    width: 80px;
+  }
+
+  .sidebar-header {
+    display: none;
+  }
+
+  .nav-item {
+    justify-content: center;
+    padding: var(--spacing-md);
+  }
+
+  .nav-item .label {
+    display: none;
+  }
+
+  .nav-item .icon {
+    min-width: auto;
+  }
+
+  /* Adjust main content */
+  .main-content {
+    margin-left: 80px;
+  }
+
+  /* Breadcrumbs smaller on tablets */
+  .breadcrumbs {
+    display: none;
+  }
+
+  /* Grid adjustments */
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+
+  .form-row,
+  .week2-form-row,
+  .week3-form-row,
+  .week6-form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ================================================================
+   MOBILE: up to 767px
+   ================================================================ */
+
+@media (max-width: 767px) {
+  /* Show sidebar toggle */
+  .sidebar-toggle {
+    display: flex;
+  }
+
+  /* Sidebar hidden by default on mobile, toggle shows it */
+  .sidebar {
+    position: fixed;
+    width: 240px;
+    left: 0;
+    transform: translateX(-100%);
+    z-index: 200;
+    border-right: 1px solid var(--gray-200);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .sidebar-header {
+    display: block;
+  }
+
+  .nav-item .label {
+    display: inline;
+  }
+
+  /* Main content takes full width on mobile */
+  .main-content {
+    margin-left: 0;
+    padding: var(--spacing-lg);
+  }
+
+  /* Header adjustments */
+  .header {
+    padding: 0 var(--spacing-md);
+  }
+
+  .logo h1 {
+    font-size: var(--font-size-lg);
+  }
+
+  .header-right {
+    gap: var(--spacing-md);
+  }
+
+  .breadcrumbs {
+    display: none;
+  }
+
+  .header-actions {
+    gap: var(--spacing-md);
+  }
+
+  .notification {
+    font-size: var(--font-size-base);
+  }
+
+  .avatar {
+    width: 36px;
+    height: 36px;
+    font-size: var(--font-size-xs);
+  }
+
+  /* Forms full width */
+  form {
+    padding: var(--spacing-md);
+  }
+
+  .form-row,
+  .week2-form-row,
+  .week3-form-row,
+  .week6-form-row {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+  }
+
+  /* Grid adjustments */
+  .grid-4 { grid-template-columns: 1fr; }
+  .grid-3 { grid-template-columns: 1fr; }
+  .grid-2 { grid-template-columns: 1fr; }
+
+  /* Module header */
+  .module-header {
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .module-header h2 {
+    font-size: var(--font-size-xl);
+  }
+
+  /* Buttons */
+  .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Tables become scrollable */
+  .week2-table-wrapper {
+    overflow-x: auto;
+  }
+
+  table {
+    min-width: 500px;
+  }
+
+  /* Toast position */
+  .toast {
+    bottom: var(--spacing-md);
+    right: var(--spacing-md);
+    left: var(--spacing-md);
+    max-width: none;
+  }
+
+  /* Spacing */
+  .mb-sm { margin-bottom: var(--spacing-sm); }
+  .mb-md { margin-bottom: var(--spacing-md); }
+  .mb-lg { margin-bottom: var(--spacing-lg); }
+
+  .mt-sm { margin-top: var(--spacing-sm); }
+  .mt-md { margin-top: var(--spacing-md); }
+  .mt-lg { margin-top: var(--spacing-lg); }
+}
+
+/* ================================================================
+   SMALL MOBILE: up to 480px
+   ================================================================ */
+
+@media (max-width: 480px) {
+  .header {
+    height: 60px;
+    padding: 0 var(--spacing-sm);
+  }
+
+  .main-content {
+    padding: var(--spacing-md);
+    margin-top: 60px;
+  }
+
+  .logo h1 {
+    font-size: var(--font-size-base);
+  }
+
+  .module-header h2 {
+    font-size: var(--font-size-lg);
+  }
+
+  form {
+    padding: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+  }
+
+  button {
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: var(--font-size-sm);
+  }
+
+  .btn-large {
+    padding: var(--spacing-sm) var(--spacing-lg);
+  }
+
+  /* Typography sizes */
+  h1 { font-size: var(--font-size-2xl); }
+  h2 { font-size: var(--font-size-xl); }
+  h3 { font-size: var(--font-size-lg); }
+
+  /* Table adjustments */
+  table {
+    font-size: var(--font-size-sm);
+  }
+
+  th, td {
+    padding: var(--spacing-sm);
+  }
+
+  /* Toast size */
+  .toast {
+    min-width: auto;
+    font-size: var(--font-size-sm);
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+}
+
+/* ================================================================
+   LANDSCAPE MODE ADJUSTMENTS
+   ================================================================ */
+
+@media (max-height: 600px) {
+  .header {
+    height: 60px;
+  }
+
+  .main-content {
+    margin-top: 60px;
+    padding: var(--spacing-md);
+  }
+
+  .module-header {
+    margin-bottom: var(--spacing-lg);
+  }
+}
+
+/* ================================================================
+   PRINT STYLES
+   ================================================================ */
+
+@media print {
+  .header,
+  .sidebar,
+  .sidebar-toggle,
+  .notification,
+  .toast,
+  .btn {
+    display: none;
+  }
+
+  .main-content {
+    margin-left: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: white;
+  }
+
+  .module {
+    display: block !important;
+    page-break-after: always;
+  }
+}
+
+/* ================================================================
+   HIGH CONTRAST MODE
+   ================================================================ */
+
+@media (prefers-contrast: more) {
+  :root {
+    --primary: #0047ab;
+    --gray-700: #000;
+    --gray-800: #000;
+    --gray-900: #000;
+  }
+
+  input, textarea, select {
+    border-width: 2px;
+  }
+
+  .nav-item {
+    border: 1px solid transparent;
+  }
+
+  .nav-item.active {
+    border: 2px solid white;
+  }
+}
+
+/* ================================================================
+   DARK MODE (if browser supports it)
+   ================================================================ */
+
+@media (prefers-color-scheme: dark) {
+  /* Can add dark mode support here if needed in future */
+}

@@ -1,0 +1,197 @@
+/* ================================================================
+   WEATHER MODULE (WEEK 5) - ANALYTICS DASHBOARD STYLES
+   ================================================================ */
+
+.week5-search {
+  display: flex;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-2xl);
+  background-color: white;
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+#week5-city-input {
+  flex: 1;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-base);
+}
+
+#week5-city-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+#week5-search-btn {
+  padding: var(--spacing-sm) var(--spacing-lg);
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+#week5-search-btn:hover {
+  background-color: var(--primary-dark);
+  box-shadow: var(--shadow-md);
+}
+
+/* Loader */
+.week5-loader {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-lg);
+}
+
+.week5-skeleton-card {
+  background: linear-gradient(90deg, var(--gray-200) 25%, var(--gray-100) 50%, var(--gray-200) 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s infinite;
+  height: 150px;
+  border-radius: var(--radius-lg);
+}
+
+@keyframes skeleton-loading {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Error Section */
+.week5-error {
+  background-color: #fee2e2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-lg);
+  text-align: center;
+}
+
+/* Dashboard */
+.week5-dashboard {
+  display: block;
+}
+
+/* Hero Section */
+.week5-hero {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+  padding: var(--spacing-2xl);
+  border-radius: var(--radius-lg);
+  text-align: center;
+  margin-bottom: var(--spacing-2xl);
+  box-shadow: var(--shadow-lg);
+}
+
+#week5-weather-icon {
+  width: 100px;
+  height: 100px;
+  margin-bottom: var(--spacing-lg);
+}
+
+.week5-hero-temp {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: var(--spacing-sm);
+}
+
+#week5-weather-description {
+  font-size: var(--font-size-lg);
+  text-transform: capitalize;
+  margin-bottom: var(--spacing-md);
+}
+
+#week5-city-name {
+  font-size: var(--font-size-xl);
+  margin: 0;
+}
+
+/* Metric Groups */
+.week5-metric-group {
+  background-color: white;
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--spacing-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.week5-metric-group h3 {
+  font-size: var(--font-size-lg);
+  margin-bottom: var(--spacing-lg);
+  color: var(--gray-800);
+}
+
+.week5-metric-group ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.week5-metric {
+  padding: var(--spacing-md);
+  background-color: var(--gray-50);
+  border-radius: var(--radius-md);
+  border-left: 4px solid var(--primary);
+}
+
+.week5-metric span {
+  font-weight: 700;
+  color: var(--primary);
+  display: block;
+  margin-top: var(--spacing-sm);
+}
+
+/* Responsive */
+@media (max-width: 1023px) {
+  .week5-search {
+    flex-direction: column;
+  }
+
+  #week5-search-btn {
+    width: 100%;
+  }
+
+  .week5-loader {
+    grid-template-columns: 1fr;
+  }
+
+  .week5-metric-group ul {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  .week5-hero {
+    padding: var(--spacing-lg);
+  }
+
+  .week5-hero-temp {
+    font-size: 2rem;
+  }
+
+  #week5-weather-icon {
+    width: 80px;
+    height: 80px;
+  }
+
+  .week5-metric-group {
+    padding: var(--spacing-md);
+  }
+
+  .week5-metric-group ul {
+    grid-template-columns: 1fr;
+  }
+
+  .week5-metric {
+    padding: var(--spacing-sm);
+  }
+}
