@@ -125,11 +125,13 @@ const Week3 = {
     dueEl.textContent = task.dueDate ? `📅 Due: ${task.dueDate}` : '📅 No due date';
     card.appendChild(dueEl);
     
-    const moveBtn = document.createElement('button');
-    moveBtn.className = 'move-btn';
-    moveBtn.setAttribute('data-id', task.id);
-    moveBtn.textContent = this.getWorkflowButtonText(task.status);
-    card.appendChild(moveBtn);
+    if (task.status !== 'completed') {
+      const moveBtn = document.createElement('button');
+      moveBtn.className = 'move-btn';
+      moveBtn.setAttribute('data-id', task.id);
+      moveBtn.textContent = this.getWorkflowButtonText(task.status);
+      card.appendChild(moveBtn);
+    }
     
     const deleteBtn = document.createElement('button');
     deleteBtn.className = 'delete-btn';
@@ -146,8 +148,7 @@ const Week3 = {
   getWorkflowButtonText: function(status) {
     const texts = {
       pending: '→ Start',
-      inprogress: '→ Complete',
-      completed: 'Done'
+      inprogress: '→ Complete'
     };
     return texts[status] || 'Move';
   },
@@ -175,9 +176,11 @@ const Week3 = {
     const task = arrayUtils.findBy(appState.week3.tasks, 'id', taskId);
     if (!task) return;
     
-    // Move to next status
-    const statusFlow = { pending: 'inprogress', inprogress: 'completed', completed: 'pending' };
-    task.status = statusFlow[task.status];
+    // Move to next status (one-way: pending → inprogress → completed)
+    const statusFlow = { pending: 'inprogress', inprogress: 'completed' };
+    const nextStatus = statusFlow[task.status];
+    if (!nextStatus) return; // completed is terminal — no further movement
+    task.status = nextStatus;
     
     // Remove from old column and add to new
     const card = document.querySelector(`.week3-task[data-id="${taskId}"]`);

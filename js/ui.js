@@ -37,11 +37,19 @@ const UIManager = {
     const result = confirm(message);
     if (result) {
       if (typeof onConfirm === 'function') {
-        onConfirm();
+        try {
+          onConfirm();
+        } catch (err) {
+          console.error('Confirmation action failed:', err);
+        }
       }
     } else {
       if (typeof onCancel === 'function') {
-        onCancel();
+        try {
+          onCancel();
+        } catch (err) {
+          console.error('Cancel action failed:', err);
+        }
       }
     }
     return result;
